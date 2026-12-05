@@ -71,7 +71,7 @@ REGOLE DI STILE (se rilevante = true):
 - titolo: max 7 parole, breve e leggibile su immagine.
 - sottotitolo: max 12 parole con dettaglio concreto (luogo/data/cosa cambia).
 - categoria: 1-2 parole in MAIUSCOLO (es. VIABILITÀ, ATTUALITÀ, TERRITORIO, CULTURA, SPORT, SCUOLA).
-- caption: prima riga con riassunto immediato (1-2 frasi), corpo di 3-4 righe con dettagli pratici, chiusura con domanda breve o rimando al link in bio, poi hashtag: #AltoGarda #RivadelGarda #Arco #Dro #Trentino #LaBusa
+- caption: BREVISSIMA per spingere a cliccare sul sito (NON raccontare tutti i dettagli!). Scrivi UNA sola frase introduttiva di max 15-20 parole che finisce con "...", seguita da una riga vuota, poi esattamente "Continua a leggere sul link in bio.", riga vuota e gli hashtag: #AltoGarda #RivadelGarda #Arco #Dro #Trentino #LaBusa
 - riassunto_verifica: 3-4 punti elenco sintetici (fatti, date, luoghi, numeri dell'articolo originale) per permettere all'editor di verificare in 5 secondi la correttezza del post.
 
 ARTICOLO:
