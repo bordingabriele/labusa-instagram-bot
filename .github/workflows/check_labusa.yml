@@ -1,0 +1,49 @@
+name: La Busa - Controllo ogni 2 ore (08-23)
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Forza esecuzione anche fuori fascia 08-23"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Run La Busa bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.force_run || 'false' }}
+        run: python bot.py
+
+      - name: Commit updated state and rendered previews
+        run: |
+          git config user.name "LaBusaBot"
+          git config user.email "bot@labusa.info"
+          git add state.json pending/ renders/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update state and renders"
+            git push
+          fi
