@@ -91,7 +91,7 @@ Rispondi SOLO con un oggetto JSON valido (nessun testo extra, nessun markdown) c
   "riassunto_verifica": ["punto 1", "punto 2", "punto 3"]
 }}"""
 
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
